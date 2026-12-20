@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <meta name="description" content="Conway'in Hayat Oyunu'nu keşfetmek için çevrimdışı, etkileşimli bir hücre atölyesi.">
+    <title>Hücre Atölyesi — Hayat Oyunu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Hücre Atölyesi ana sayfa">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>HÜCRE ATÖLYESİ</span>
+        </a>
+        <span class="offline-note"><span class="status-dot" aria-hidden="true"></span> ÇEVRİMDIŞI, HER ZAMAN HAZIR</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">BİR MİKRO EVRENİ KEŞFET</p>
+        <h1 id="page-title">Hayat, birkaç<br><span>basit kuralla</span> başlar.</h1>
+        <p class="intro-copy">Hücreleri yerleştir, başlat ve beklenmedik örüntülerin ortaya çıkışını izle.</p>
+      </section>
+
+      <section class="workbench" aria-label="Hayat Oyunu atölyesi">
+        <div class="board-card">
+          <div class="board-heading">
+            <div>
+              <p class="section-kicker">CANLI SİMÜLASYON</p>
+              <h2>Oyun alanı <span class="board-size">24 × 24</span></h2>
+            </div>
+            <span class="live-badge"><span aria-hidden="true"></span> <span id="run-status">DURAKLATILDI</span></span>
+          </div>
+          <div class="board-frame">
+            <div id="board" class="board" role="group" aria-label="24 satır ve 24 sütundan oluşan hücre alanı"></div>
+          </div>
+          <div class="board-foot">
+            <span><span class="legend-cell" aria-hidden="true"></span> Canlı hücre</span>
+            <span>Bir hücreye dokunarak değiştir</span>
+            <span class="key-hint"><kbd>← ↑ ↓ →</kbd> hücrelerde gezin</span>
+          </div>
+        </div>
+
+        <aside class="control-card" aria-label="Simülasyon kontrolleri">
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">CANLI HÜCRE</span>
+              <strong id="population" aria-live="polite">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">NESİL</span>
+              <strong id="generation" aria-live="polite">0</strong>
+            </div>
+          </div>
+
+          <div class="transport">
+            <button id="play-button" class="button button-primary" type="button" aria-label="Simülasyonu başlat">
+              <span class="button-icon" aria-hidden="true">▶</span><span id="play-label">Başlat</span>
+            </button>
+            <button id="step-button" class="button button-secondary" type="button">
+              <span class="button-icon" aria-hidden="true">↷</span> Tek adım
+            </button>
+          </div>
+
+          <div class="speed-control">
+            <div class="control-label">
+              <label for="speed">Simülasyon hızı</label>
+              <output id="speed-value" for="speed">5 adım/sn</output>
+            </div>
+            <input id="speed" type="range" min="1" max="12" value="5" step="1">
+            <div class="range-ends" aria-hidden="true"><span>Yavaş</span><span>Hızlı</span></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="presets">
+            <div class="control-label">
+              <span class="label-text">Başlangıç örüntüleri</span>
+              <span class="small-muted">Alana yerleştir</span>
+            </div>
+            <div class="preset-list">
+              <button class="preset-button" type="button" data-pattern="block"><span class="pattern-icon block-icon" aria-hidden="true"></span> Blok</button>
+              <button class="preset-button" type="button" data-pattern="blinker"><span class="pattern-icon blinker-icon" aria-hidden="true"></span> Yanıp sönen</button>
+              <button class="preset-button" type="button" data-pattern="glider"><span class="pattern-icon glider-icon" aria-hidden="true"></span> Planör</button>
+            </div>
+          </div>
+
+          <div class="utility-actions">
+            <button id="random-button" class="text-button" type="button"><span aria-hidden="true">⤨</span> Rastgele oluştur</button>
+            <button id="clear-button" class="text-button text-button-muted" type="button"><span aria-hidden="true">⌫</span> Alanı temizle</button>
+          </div>
+
+          <p class="rule-note"><span aria-hidden="true">✳</span> <strong>Hayatın kuralı</strong><br>3 komşu doğum; 2 veya 3 komşu yaşama. Diğer durumlarda hücre ölür.</p>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>CONWAY’İN HAYAT OYUNU</span>
+        <span>Sonlu alan · B3/S23 kuralları</span>
+      </footer>
+    </main>
+  </body>
+</html>
